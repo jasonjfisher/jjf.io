@@ -120,14 +120,43 @@ def svg_stacked(line1, line2, tracking1, tracking2, fill, bg=None,
     return "\n".join(parts)
 
 
-import os, sys
-OUT = sys.argv[1] if len(sys.argv) > 1 else "."
-os.makedirs(OUT, exist_ok=True)
+def svg_mark(text, tracking_em, fill, bg, size=100.0, cap_frac=0.52,
+             border=None, border_frac=0.06):
+    """Centered monogram in a square (favicon mark). cap_frac = cap height / size."""
+    paths, (xmin, ymin, xmax, ymax) = line_paths(text, tracking_em)
+    s = (size * cap_frac) / cap_height
+    w = (xmax - xmin) * s
+    h = (ymax - ymin) * s
+    label = text.replace("&", "&amp;")
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size:.0f} {size:.0f}" '
+        f'width="{size:.0f}" height="{size:.0f}" role="img" aria-label="{label}">'
+    ]
+    if bg:
+        parts.append(f'<rect width="{size:.0f}" height="{size:.0f}" fill="{bg}"/>')
+    if border:
+        b = size * border_frac
+        bw = size * 0.025
+        parts.append(
+            f'<rect x="{b:.1f}" y="{b:.1f}" width="{size - 2 * b:.1f}" '
+            f'height="{size - 2 * b:.1f}" fill="none" stroke="{border}" '
+            f'stroke-width="{bw:.1f}"/>'
+        )
+    ox = (size - w) / 2 - xmin * s
+    oy = (size - h) / 2 + ymax * s
+    parts.append(f'<g fill="{fill}" transform="translate({ox:.2f},{oy:.2f}) scale({s:.6f},-{s:.6f})">')
+    for d, x, _ in paths:
+        parts.append(f'<path transform="translate({x:.1f},0)" d="{d}"/>')
+    parts.append("</g></svg>")
+    return "\n".join(parts)
+
 
 TEXT = "JJ FISHER & CO."
 TRACK = 0.16  # em — generous letterspacing, Allen & Co. style
 
-variants = {
+
+def build_variants():
+    return {
     # primary: black on transparent
     "jjf-logo.svg": svg_line(TEXT, TRACK, "#000000", pad_x=4, pad_y=4),
     # reversed: white on transparent (for dark backgrounds)
@@ -143,10 +172,24 @@ variants = {
                                         "#000000", pad=6),
     "jjf-logo-stacked-inverse.svg": svg_stacked("JJ FISHER", "& CO.", 0.18, 0.24,
                                                 "#ffffff", bg="#000000", pad=56),
-}
+    # favicon mark: JJF monogram, white on black (primary), plus alternates
+    "favicon/favicon.svg": svg_mark("JJF", 0.06, "#ffffff", "#000000", cap_frac=0.42),
+    "favicon/mark-jjf-framed.svg": svg_mark("JJF", 0.06, "#000000", "#ffffff",
+                                            cap_frac=0.42, border="#000000"),
+    "favicon/mark-jf-inverse.svg": svg_mark("JF", 0.08, "#ffffff", "#000000",
+                                            cap_frac=0.52),
+    "favicon/mark-jf-framed.svg": svg_mark("JF", 0.08, "#000000", "#ffffff",
+                                           cap_frac=0.52, border="#000000"),
+    }
 
-for name, svg in variants.items():
-    path = os.path.join(OUT, name)
-    with open(path, "w") as f:
-        f.write(svg + "\n")
-    print("wrote", path)
+
+if __name__ == "__main__":
+    import os, sys
+    out = sys.argv[1] if len(sys.argv) > 1 else "."
+    os.makedirs(out, exist_ok=True)
+    for name, svg in build_variants().items():
+        path = os.path.join(out, name)
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path, "w") as f:
+            f.write(svg + "\n")
+        print("wrote", path)

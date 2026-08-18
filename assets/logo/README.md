@@ -20,6 +20,20 @@ ornament.
 | `jjf-logo-stacked.svg` | Two-line stacked lockup, black (square-ish placements) |
 | `jjf-logo-stacked-inverse.svg` | Stacked lockup, white on black (avatars, social) |
 | `png/` | High-resolution PNG exports of each variant (4×) |
+| `favicon/favicon.svg` | Favicon mark — JJF monogram, white on black square |
+| `favicon/favicon.ico` | Multi-size ICO (16/32/48) for browsers |
+| `favicon/favicon-{16,32,48,512}.png` | PNG favicon renders |
+| `favicon/apple-touch-icon.png` | 180×180 for iOS home screens |
+| `favicon/mark-*.svg` | Alternate marks: framed black-on-white, and a two-letter JF version |
+
+Copies of `favicon.svg` and `favicon.ico` also live at the repository root for
+site serving:
+
+```html
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo/favicon/apple-touch-icon.png">
+```
 
 ## Usage notes
 

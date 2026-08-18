@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="JF">
+<rect width="100" height="100" fill="#000000"/>
+<g fill="#ffffff" transform="translate(11.82,74.38) scale(0.036906,-0.036906)">
+<path transform="translate(0.0,0)" d="M410 1262 238 1288V1341H754V1288L602 1262V432Q602 298 561.0 197.5Q520 97 436.5 38.5Q353 -20 250 -20Q122 -20 43 10V254H109L139 115Q158 92 193.0 79.0Q228 66 270 66Q410 66 410 256Z"/>
+<path transform="translate(960.8,0)" d="M424 602V80L647 53V0H72V53L231 80V1262L59 1288V1341H1065V1020H999L967 1237Q855 1251 643 1251H424V692H819L850 852H911V440H850L819 602Z"/>
+</g></svg>
